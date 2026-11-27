@@ -27,16 +27,18 @@
     navScreens: 'Screens',
     navHow: 'How it works',
     navPrivacy: 'Privacy',
+    navDownload: 'Download',
     themeToggle: 'Toggle theme',
     eyebrow: 'The app for families registered with the association',
     heroTitle: 'Your family’s file with the association, in your pocket',
     heroLead: 'Follow your family’s grants, see what in your data needs correcting, and send all your changes in one request for the association to review — in Arabic or English.',
+    ctaDownload: 'Download for Android',
     ctaScreens: 'Browse the screens',
-    ctaHow: 'How it works',
+    howInstall: 'How to install',
     chipsLabel: 'Highlights',
     chip1: 'Arabic & English',
     chip2: 'Light & dark',
-    chip3: 'Android & iPhone',
+    chip3: 'Direct download for Android',
     featEyebrow: 'Features',
     featTitle: 'Everything your family needs, in one place',
     f1Title: 'Your family’s grants',
@@ -82,9 +84,15 @@
     p2Body: 'Nothing reaches the association until you tap “Send”, and drafts are deleted when you sign out.',
     p3Title: 'No change without review',
     p3Body: 'Your family’s data only changes after the association approves each change.',
-    getTitle: 'Is your family registered with the association?',
-    getBody: 'Ask your association how to get the app and for your family number, then sign in with your national ID.',
-    getCta: 'See the app',
+    dlTitle: 'Download Alamal Portal',
+    dlBody: 'For families registered with the association: sign in with your national ID and family number.',
+    ctaDownloadShort: 'Download for Android',
+    installTitle: 'How to install',
+    dl1: 'Tap \u201cDownload\u201d and wait for the file to finish downloading.',
+    dl2: 'Open the file from your notifications or the Downloads folder.',
+    dl3: 'If asked, allow installing apps from this source, then tap \u201cInstall\u201d.',
+    iosNote: 'The iPhone version isn\u2019t available for direct download yet.',
+    dlMeta: 'Version {0} \u00b7 {1} MB \u00b7 Android 7.0 or newer',
     footNote: 'Screens shown use sample data.',
     viewerCount: '{0} of {1}'
   };
@@ -92,8 +100,23 @@
   var AR_EXTRA = {
     pageTitle: document.title,
     pageDescription: document.querySelector('meta[name="description"]').content,
-    viewerCount: '{0} من {1}'
+    viewerCount: '{0} من {1}',
+    dlMeta: 'الإصدار {0} · {1} ميجابايت · Android 7.0 أو أحدث'
   };
+
+  // The newest APK on GitHub Releases. The download buttons link to
+  // releases/latest/download/alamal-portal.apk, so they always fetch the
+  // newest build; this only fills in the version and size shown beside them.
+  var RELEASE_API = 'https://api.github.com/repos/AbdoBarakatDev/alamal-portal-site/releases/latest';
+  var release = { version: '1.0.0', sizeMb: 57 };
+
+  function renderRelease() {
+    document.querySelectorAll('[data-dl-meta]').forEach(function (el) {
+      el.textContent = t('dlMeta')
+        .replace('{0}', release.version)
+        .replace('{1}', String(release.sizeMb));
+    });
+  }
 
   var root = document.documentElement;
   var langBtn = document.getElementById('langToggle');
@@ -159,6 +182,7 @@
     langBtn.textContent = lang === 'ar' ? 'English' : 'العربية';
     langBtn.lang = lang === 'ar' ? 'en' : 'ar';
     renderGallery();
+    renderRelease();
     if (viewer.open) showShot(current);
   }
 
@@ -284,4 +308,19 @@
 
   var requested = new URLSearchParams(window.location.search).get('lang') || recall('lang');
   applyLanguage(requested === 'en' ? 'en' : 'ar');
+
+  if (window.fetch) {
+    fetch(RELEASE_API, { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        var version = String(data.tag_name || '').replace(/^v/, '');
+        if (version) release.version = version;
+        (data.assets || []).forEach(function (asset) {
+          if (asset.name === 'alamal-portal.apk') release.sizeMb = Math.round(asset.size / 1048576);
+        });
+        renderRelease();
+      })
+      .catch(function () {});
+  }
 })();

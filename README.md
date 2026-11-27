@@ -6,6 +6,17 @@ between Arabic and English.
 
 **Live:** https://abdobarakatdev.github.io/alamal-portal-site/
 
+## Download
+
+The Android app is published as a GitHub Release of this repo. The page's
+buttons use a link that always serves the newest one:
+
+https://github.com/AbdoBarakatDev/alamal-portal-site/releases/latest/download/alamal-portal.apk
+
+New version: bump `version:` in the app's `pubspec.yaml`, then run
+`tool/release_apk.sh` in the app repository. The page shows the new version
+and size automatically.
+
 ## Deploy
 
 Every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):

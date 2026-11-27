@@ -208,6 +208,8 @@ a { color: inherit; }
 .btn--ghost:hover { background: var(--surface-2); }
 .btn--light { background: #fff; color: var(--teal-strong); }
 
+.btn--download svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
 /* ── Hero ────────────────────────────────────────────── */
 
 .hero {
@@ -243,7 +245,9 @@ a { color: inherit; }
 }
 .lead { font-size: 19px; color: var(--muted); max-width: 38ch; }
 
-.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 24px; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 12px; }
+.dl-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 22px; font-size: 14px; color: var(--muted); }
+.dl-meta a { color: var(--primary); font-weight: 600; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
 .chips li {
@@ -446,6 +450,22 @@ a { color: inherit; }
 .cta-band h2 { font-size: 26px; margin-bottom: 6px; }
 .cta-band p { color: rgb(255 255 255 / 82%); }
 .cta-band img { width: 72px; height: 72px; }
+.cta-band__meta { margin-top: 8px; font-size: 14px; color: rgb(255 255 255 / 70%) !important; }
+
+.install { margin-top: 40px; }
+.install h3 { font-size: 22px; margin-bottom: 16px; }
+.install__steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.install__steps li { display: flex; align-items: flex-start; gap: 14px; padding: 20px; }
+.install__steps .step__num { flex: none; width: 36px; height: 36px; border-radius: 12px; font-size: 17px; }
+.install__steps p { font-size: 16px; }
+.install__note { margin-top: 14px; font-size: 15px; }
 
 /* ── Footer ──────────────────────────────────────────── */
 
@@ -526,7 +546,9 @@ a { color: inherit; }
   .phone--back { inset-inline-end: 0; top: 40px; }
   .features,
   .features--3,
-  .steps { grid-template-columns: 1fr; }
+  .steps,
+  .install__steps { grid-template-columns: 1fr; }
+  .hero__cta .btn { flex: 1 1 100%; }
   .shot { width: 210px; }
   .gallery__nav { display: none; }
   .viewer__stage { padding: 0 12px; }

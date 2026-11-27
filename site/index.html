@@ -42,6 +42,7 @@
         <a href="#screens" data-i18n="navScreens">الشاشات</a>
         <a href="#how" data-i18n="navHow">كيف يعمل</a>
         <a href="#privacy" data-i18n="navPrivacy">الخصوصية</a>
+        <a href="#download" data-i18n="navDownload">التحميل</a>
       </nav>
       <div class="topbar__actions">
         <button class="icon-btn" type="button" id="themeToggle" aria-label="تبديل المظهر" data-i18n-aria="themeToggle">
@@ -62,13 +63,20 @@
           <h1 data-i18n="heroTitle">ملف أسرتك مع الجمعية، في جيبك</h1>
           <p class="lead" data-i18n="heroLead">تابع منح أسرتك، واعرف ما يحتاج إلى تصحيح في بياناتك، وأرسل كل تعديلاتك في طلب واحد تراجعه الجمعية — وكل ذلك بالعربية أو الإنجليزية.</p>
           <div class="hero__cta">
-            <a class="btn btn--primary" href="#screens" data-i18n="ctaScreens">استعرض الشاشات</a>
-            <a class="btn btn--ghost" href="#how" data-i18n="ctaHow">كيف يعمل التطبيق</a>
+            <a class="btn btn--primary btn--download" href="https://github.com/AbdoBarakatDev/alamal-portal-site/releases/latest/download/alamal-portal.apk">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              <span data-i18n="ctaDownload">حمّل التطبيق لأندرويد</span>
+            </a>
+            <a class="btn btn--ghost" href="#screens" data-i18n="ctaScreens">استعرض الشاشات</a>
           </div>
+          <p class="dl-meta">
+            <span data-dl-meta>الإصدار 1.0.0 · 57 ميجابايت · Android 7.0 أو أحدث</span>
+            <a href="#download" data-i18n="howInstall">طريقة التثبيت</a>
+          </p>
           <ul class="chips" aria-label="مزايا سريعة" data-i18n-aria="chipsLabel">
             <li data-i18n="chip1">عربي وإنجليزي</li>
             <li data-i18n="chip2">وضع فاتح وداكن</li>
-            <li data-i18n="chip3">Android وiPhone</li>
+            <li data-i18n="chip3">تحميل مباشر لأندرويد</li>
           </ul>
         </div>
         <div class="hero__phones" aria-hidden="true">
@@ -223,16 +231,30 @@
       </div>
     </section>
 
-    <!-- Get the app -->
-    <section class="section">
+    <!-- Download -->
+    <section class="section" id="download">
       <div class="container">
         <div class="cta-band">
           <img src="assets/logo.png" alt="" width="72" height="72">
           <div>
-            <h2 data-i18n="getTitle">هل أسرتك مسجّلة في الجمعية؟</h2>
-            <p data-i18n="getBody">اسأل جمعيتك عن طريقة الحصول على التطبيق وعن رقم العائلة الخاص بكم، ثم سجّل الدخول برقمك القومي.</p>
+            <h2 data-i18n="dlTitle">حمّل بوابة الأمل</h2>
+            <p data-i18n="dlBody">للأسر المسجّلة في الجمعية: سجّل الدخول برقمك القومي ورقم العائلة.</p>
+            <p class="cta-band__meta" data-dl-meta>الإصدار 1.0.0 · 57 ميجابايت · Android 7.0 أو أحدث</p>
           </div>
-          <a class="btn btn--light" href="#screens" data-i18n="getCta">شاهد التطبيق</a>
+          <a class="btn btn--light btn--download" href="https://github.com/AbdoBarakatDev/alamal-portal-site/releases/latest/download/alamal-portal.apk">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            <span data-i18n="ctaDownloadShort">تحميل لأندرويد</span>
+          </a>
+        </div>
+
+        <div class="install">
+          <h3 data-i18n="installTitle">طريقة التثبيت</h3>
+          <ol class="install__steps">
+            <li class="card"><span class="step__num">1</span><p data-i18n="dl1">اضغط «تحميل» وانتظر حتى ينتهي تنزيل الملف.</p></li>
+            <li class="card"><span class="step__num">2</span><p data-i18n="dl2">افتح الملف من الإشعارات أو من مجلد «التنزيلات».</p></li>
+            <li class="card"><span class="step__num">3</span><p data-i18n="dl3">إذا طُلب منك، اسمح بتثبيت التطبيقات من هذا المصدر، ثم اضغط «تثبيت».</p></li>
+          </ol>
+          <p class="muted install__note" data-i18n="iosNote">نسخة iPhone غير متاحة للتحميل المباشر حاليًا.</p>
         </div>
       </div>
     </section>
