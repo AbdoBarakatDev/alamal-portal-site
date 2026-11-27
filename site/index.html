@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>بوابة الأمل — تطبيق الأسر</title>
+  <meta name="description" content="بوابة الأمل: تابع منح أسرتك، وصحّح بياناتك بطلب واحد، واستقبل إشعارات الجمعية — بالعربية والإنجليزية.">
+  <meta name="theme-color" content="#0E6E63" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1715" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="بوابة الأمل — Alamal Portal">
+  <meta property="og:description" content="منح أسرتك، وبياناتك، وطلبات التعديل، وإشعارات الجمعية في تطبيق واحد.">
+  <meta property="og:image" content="assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Apply the saved theme/language before first paint (no flash).
+    (function () {
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#top" aria-label="بوابة الأمل" data-i18n-aria="brand">
+        <img src="assets/logo.png" alt="" width="40" height="40">
+        <span data-i18n="brand">بوابة الأمل</span>
+      </a>
+      <nav class="nav" aria-label="الأقسام" data-i18n-aria="navLabel">
+        <a href="#features" data-i18n="navFeatures">المزايا</a>
+        <a href="#screens" data-i18n="navScreens">الشاشات</a>
+        <a href="#how" data-i18n="navHow">كيف يعمل</a>
+        <a href="#privacy" data-i18n="navPrivacy">الخصوصية</a>
+      </nav>
+      <div class="topbar__actions">
+        <button class="icon-btn" type="button" id="themeToggle" aria-label="تبديل المظهر" data-i18n-aria="themeToggle">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+        </button>
+        <button class="lang-btn" type="button" id="langToggle" lang="en">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow" data-i18n="eyebrow">تطبيق الأسر المسجّلة في الجمعية</p>
+          <h1 data-i18n="heroTitle">ملف أسرتك مع الجمعية، في جيبك</h1>
+          <p class="lead" data-i18n="heroLead">تابع منح أسرتك، واعرف ما يحتاج إلى تصحيح في بياناتك، وأرسل كل تعديلاتك في طلب واحد تراجعه الجمعية — وكل ذلك بالعربية أو الإنجليزية.</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#screens" data-i18n="ctaScreens">استعرض الشاشات</a>
+            <a class="btn btn--ghost" href="#how" data-i18n="ctaHow">كيف يعمل التطبيق</a>
+          </div>
+          <ul class="chips" aria-label="مزايا سريعة" data-i18n-aria="chipsLabel">
+            <li data-i18n="chip1">عربي وإنجليزي</li>
+            <li data-i18n="chip2">وضع فاتح وداكن</li>
+            <li data-i18n="chip3">Android وiPhone</li>
+          </ul>
+        </div>
+        <div class="hero__phones" aria-hidden="true">
+          <figure class="phone phone--back">
+            <img data-screen="grants" src="assets/screens/ar/grants.webp" alt="" width="1179" height="2556" fetchpriority="low">
+          </figure>
+          <figure class="phone phone--front">
+            <img data-screen="home" src="assets/screens/ar/home.webp" alt="" width="1179" height="2556" fetchpriority="high">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow" data-i18n="featEyebrow">المزايا</p>
+          <h2 data-i18n="featTitle">كل ما تحتاجه أسرتك في مكان واحد</h2>
+        </header>
+        <div class="features">
+          <article class="card feature">
+            <span class="feature__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Z"/><path d="M12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg></span>
+            <h3 data-i18n="f1Title">منح أسرتك</h3>
+            <p data-i18n="f1Body">إجمالي ما حصلت عليه أسرتك، وكل منحة نقدية أو عينية بتاريخها وقيمتها، مع التصفية حسب النوع والجمعية.</p>
+          </article>
+          <article class="card feature">
+            <span class="feature__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 6 4.8"/></svg></span>
+            <h3 data-i18n="f2Title">ملف العائلة</h3>
+            <p data-i18n="f2Body">بيانات الأسرة والوالدين والأبناء والهواتف ومصادر الدخل كما هي مسجّلة لدى الجمعية.</p>
+          </article>
+          <article class="card feature">
+            <span class="feature__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4.5M12 17.5v.01"/></svg></span>
+            <h3 data-i18n="f3Title">بيانات تحتاج إلى تصحيح</h3>
+            <p data-i18n="f3Body">يعرض التطبيق كل معلومة ناقصة أو خاطئة، وبضغطة واحدة يفتح الشخص والمعلومة المطلوبة لتصحيحها.</p>
+          </article>
+          <article class="card feature">
+            <span class="feature__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6"/><path d="m9 15 2 2 4-4"/></svg></span>
+            <h3 data-i18n="f4Title">طلب تعديل واحد</h3>
+            <p data-i18n="f4Body">صحّح ما تريد ثم أرسل كل التعديلات معًا، مع صور البطاقة من الكاميرا مباشرة. تراجع الجمعية كل تعديل قبل تطبيقه.</p>
+          </article>
+          <article class="card feature">
+            <span class="feature__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+            <h3 data-i18n="f5Title">إشعارات الجمعية</h3>
+            <p data-i18n="f5Body">اعرف فور إضافة منحة جديدة أو مراجعة طلبك، مع عدّاد لما لم تقرأه بعد.</p>
+          </article>
+          <article class="card feature">
+            <span class="feature__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/><path d="M9.5 9.5 11 11l3.5-3.5"/></svg></span>
+            <h3 data-i18n="f6Title">أجهزتك تحت سيطرتك</h3>
+            <p data-i18n="f6Body">شاهد كل هاتف مسجَّل الدخول بحسابك، واخرج من أي جهاز لا تعرفه من الإعدادات.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screens gallery -->
+    <section class="section section--tint" id="screens">
+      <div class="container">
+        <header class="section__head section__head--row">
+          <div>
+            <p class="eyebrow" data-i18n="scrEyebrow">الشاشات</p>
+            <h2 data-i18n="scrTitle">جولة داخل التطبيق</h2>
+            <p class="muted" data-i18n="scrHint">اضغط على أي شاشة لعرضها بالحجم الكامل.</p>
+          </div>
+          <div class="gallery__nav">
+            <button class="icon-btn" type="button" data-scroll="-1" aria-label="السابق" data-i18n-aria="prev">
+              <svg class="flip" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+            <button class="icon-btn" type="button" data-scroll="1" aria-label="التالي" data-i18n-aria="next">
+              <svg class="flip" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+            </button>
+          </div>
+        </header>
+      </div>
+      <div class="gallery" id="gallery" tabindex="-1"></div>
+      <p class="container note" data-i18n="sampleNote">تعرض الصور بيانات تجريبية لأسرة افتراضية، وليست بيانات أسرة حقيقية.</p>
+    </section>
+
+    <!-- Fix spotlight -->
+    <section class="section" id="fix">
+      <div class="container split">
+        <div class="split__media">
+          <figure class="phone">
+            <img data-screen="fix" src="assets/screens/ar/fix.webp" alt="" width="1179" height="2556" loading="lazy" data-i18n-alt="altFix">
+          </figure>
+        </div>
+        <div class="split__copy">
+          <p class="eyebrow" data-i18n="fixEyebrow">تصحيح البيانات</p>
+          <h2 data-i18n="fixTitle">صحّح كل شيء، وأرسله مرة واحدة</h2>
+          <ul class="ticks">
+            <li data-i18n="fix1">سهم بجوار كل مشكلة يفتح الحقل المطلوب مباشرة.</li>
+            <li data-i18n="fix2">التقط صورة البطاقة (أمام وخلف) أو اخترها من الصور.</li>
+            <li data-i18n="fix3">تُحفظ تعديلاتك على هاتفك أولًا بأول حتى ترسلها.</li>
+            <li data-i18n="fix4">أرسل الجاهز الآن، ويبقى الباقي محفوظًا لطلب لاحق.</li>
+            <li data-i18n="fix5">تابع قرار الجمعية في كل تعديل: مقبول أو مرفوض مع ملاحظتها.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section--tint" id="how">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow" data-i18n="howEyebrow">كيف يعمل</p>
+          <h2 data-i18n="howTitle">ثلاث خطوات بسيطة</h2>
+        </header>
+        <ol class="steps">
+          <li class="card step">
+            <span class="step__num">1</span>
+            <h3 data-i18n="s1Title">سجّل الدخول</h3>
+            <p data-i18n="s1Body">بالرقم القومي ورقم العائلة المسجّلين لدى الجمعية. لا حاجة لكلمة مرور جديدة.</p>
+          </li>
+          <li class="card step">
+            <span class="step__num">2</span>
+            <h3 data-i18n="s2Title">راجع ملفك</h3>
+            <p data-i18n="s2Body">منحك وبيانات أسرتك وما يحتاج إلى تصحيح، في الشاشة الرئيسية.</p>
+          </li>
+          <li class="card step">
+            <span class="step__num">3</span>
+            <h3 data-i18n="s3Title">أرسل تعديلاتك</h3>
+            <p data-i18n="s3Body">تراجعها الجمعية وتطبّق المقبول منها، ويصلك إشعار بالنتيجة.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="section" id="privacy">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow" data-i18n="prvEyebrow">الخصوصية والأمان</p>
+          <h2 data-i18n="prvTitle">بياناتك بينك وبين جمعيتك</h2>
+        </header>
+        <div class="features features--3">
+          <article class="card feature">
+            <span class="feature__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+            <h3 data-i18n="p1Title">اتصال مشفّر</h3>
+            <p data-i18n="p1Body">كل اتصال بخادم الجمعية عبر HTTPS، ورمز الدخول محفوظ في التخزين الآمن للهاتف.</p>
+          </article>
+          <article class="card feature">
+            <span class="feature__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></span>
+            <h3 data-i18n="p2Title">المسودات على هاتفك</h3>
+            <p data-i18n="p2Body">لا يصل شيء إلى الجمعية قبل أن تضغط «إرسال»، وتُحذف المسودات عند تسجيل الخروج.</p>
+          </article>
+          <article class="card feature">
+            <span class="feature__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3 data-i18n="p3Title">لا تعديل دون مراجعة</h3>
+            <p data-i18n="p3Body">لا تتغير بيانات أسرتك إلا بعد موافقة الجمعية على كل تعديل.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get the app -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <img src="assets/logo.png" alt="" width="72" height="72">
+          <div>
+            <h2 data-i18n="getTitle">هل أسرتك مسجّلة في الجمعية؟</h2>
+            <p data-i18n="getBody">اسأل جمعيتك عن طريقة الحصول على التطبيق وعن رقم العائلة الخاص بكم، ثم سجّل الدخول برقمك القومي.</p>
+          </div>
+          <a class="btn btn--light" href="#screens" data-i18n="getCta">شاهد التطبيق</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© <span id="year">2026</span> <span data-i18n="brand">بوابة الأمل</span></span>
+      <span class="muted" data-i18n="footNote">الصور المعروضة ببيانات تجريبية.</span>
+    </div>
+  </footer>
+
+  <!-- Full-size viewer -->
+  <dialog class="viewer" id="viewer" aria-labelledby="viewerTitle">
+    <div class="viewer__bar">
+      <span class="viewer__count" id="viewerCount"></span>
+      <button class="icon-btn icon-btn--dark" type="button" id="viewerClose" aria-label="إغلاق" data-i18n-aria="close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="viewer__stage">
+      <button class="icon-btn icon-btn--dark viewer__arrow viewer__arrow--prev" type="button" id="viewerPrev" aria-label="السابق" data-i18n-aria="prev">
+        <svg class="flip" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+      <figure class="phone phone--viewer">
+        <img id="viewerImg" src="" alt="" width="1179" height="2556">
+      </figure>
+      <button class="icon-btn icon-btn--dark viewer__arrow viewer__arrow--next" type="button" id="viewerNext" aria-label="التالي" data-i18n-aria="next">
+        <svg class="flip" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+      </button>
+    </div>
+    <div class="viewer__caption">
+      <h3 id="viewerTitle"></h3>
+      <p id="viewerBody"></p>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
